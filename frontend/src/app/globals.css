@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    @apply bg-[#f4f6fa] text-slate-900 antialiased;
+  }
+}
+
+.border-3 {
+  border-width: 3px;
+}
+
+.shadow-xs {
+  box-shadow: 0 1px 2px 0 rgb(15 30 61 / 0.04);
+}
