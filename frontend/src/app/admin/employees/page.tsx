@@ -541,7 +541,7 @@ function EmployeesContent() {
                   required
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="name@lesstaxi.com"
+                  placeholder="name@workpulse.com"
                   className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-700"
                 />
               </div>

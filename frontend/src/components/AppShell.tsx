@@ -65,10 +65,10 @@ export function AppShell({
       <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="h-9 w-9 rounded-lg bg-gold-500 text-navy-950 font-bold flex items-center justify-center text-sm shadow-sm">
-            LT
+            WP
           </div>
           <div>
-            <p className="text-sm font-bold tracking-tight text-white">LessTaxi HR</p>
+            <p className="text-sm font-bold tracking-tight text-white">WorkPulse HR</p>
             <p className="text-[11px] text-navy-200 uppercase tracking-wider">
               {user?.role === 'admin' ? 'Admin Portal' : 'Employee Portal'}
             </p>

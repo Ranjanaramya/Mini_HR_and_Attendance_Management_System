@@ -11,7 +11,7 @@ export async function connectDatabase(): Promise<{ uri: string; isInMemory: bool
     const { MongoMemoryServer } = await import('mongodb-memory-server');
     const server = await MongoMemoryServer.create();
     memoryServer = server;
-    uri = server.getUri('lesstaxi_hr');
+    uri = server.getUri('workpulse_hr');
     isInMemory = true;
     console.log('[DB] Started local in-memory MongoDB server for development/demo');
   }

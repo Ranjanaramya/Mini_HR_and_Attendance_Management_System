@@ -23,7 +23,7 @@ export async function seedDatabase(): Promise<void> {
       employeeId: 'ADM-001',
       fullName: env.SEED_ADMIN_NAME,
       email: env.SEED_ADMIN_EMAIL.toLowerCase(),
-      phoneNumber: '+94 71 636 6247',
+      phoneNumber: '+94 11 234 5678',
       department: 'Human Resources',
       designation: 'HR Administrator',
       role: 'admin',
@@ -39,7 +39,7 @@ export async function seedDatabase(): Promise<void> {
     {
       employeeId: 'EMP-001',
       fullName: 'Nimal Perera',
-      email: 'nimal.perera@lesstaxi.com',
+      email: 'nimal.perera@workpulse.com',
       phoneNumber: '+94 77 452 1980',
       department: 'Engineering',
       designation: 'Software Engineer',
@@ -49,7 +49,7 @@ export async function seedDatabase(): Promise<void> {
     {
       employeeId: 'EMP-002',
       fullName: 'Kavindi Silva',
-      email: 'kavindi.silva@lesstaxi.com',
+      email: 'kavindi.silva@workpulse.com',
       phoneNumber: '+94 76 883 4120',
       department: 'Operations',
       designation: 'Dispatch Coordinator',
@@ -59,7 +59,7 @@ export async function seedDatabase(): Promise<void> {
     {
       employeeId: 'EMP-003',
       fullName: 'Kasun Fernando',
-      email: 'kasun.fernando@lesstaxi.com',
+      email: 'kasun.fernando@workpulse.com',
       phoneNumber: '+94 71 390 2254',
       department: 'Customer Support',
       designation: 'Support Specialist',
@@ -69,7 +69,7 @@ export async function seedDatabase(): Promise<void> {
     {
       employeeId: 'EMP-004',
       fullName: 'Dilini Jayasinghe',
-      email: 'dilini.jayasinghe@lesstaxi.com',
+      email: 'dilini.jayasinghe@workpulse.com',
       phoneNumber: '+94 75 612 8841',
       department: 'Finance',
       designation: 'Accounts Executive',

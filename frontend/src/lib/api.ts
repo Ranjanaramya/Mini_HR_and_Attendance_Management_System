@@ -5,7 +5,7 @@ const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/
   ''
 );
 
-const TOKEN_STORAGE_KEY = 'lesstaxi_hr_token';
+const TOKEN_STORAGE_KEY = 'workpulse_hr_token';
 
 export class ApiError extends Error {
   public readonly status: number;

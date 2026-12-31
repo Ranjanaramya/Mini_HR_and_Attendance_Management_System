@@ -10,9 +10,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'LessTaxi HR & Attendance Management System',
+  title: 'WorkPulse HR & Attendance Management System',
   description:
-    'Internal HR & Attendance Management System for Less Taxi Private Limited — manage employee accounts, daily check-in/check-out sessions, and monthly working hours reports.'
+    'Internal HR & Attendance Management System for managing employee accounts, daily check-in/check-out sessions, and monthly working hours reports.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -86,10 +86,10 @@ export default function ChangePasswordPage() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-sm shadow">
-                LT
+                WP
               </div>
               <div>
-                <p className="text-base font-bold text-navy-900">LessTaxi HR</p>
+                <p className="text-base font-bold text-navy-900">WorkPulse HR</p>
                 <p className="text-xs text-slate-500">Account Security</p>
               </div>
             </div>

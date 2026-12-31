@@ -13,7 +13,7 @@ async function bootstrap() {
 
     const app = createApp();
     const server = app.listen(env.PORT, () => {
-      console.log(`[Server] LessTaxi HR API running on http://localhost:${env.PORT}`);
+      console.log(`[Server] WorkPulse HR API running on http://localhost:${env.PORT}`);
       console.log(`[Server] Environment: ${env.NODE_ENV} | Timezone: ${env.APP_TIMEZONE}`);
     });
 

@@ -15,15 +15,15 @@ const app = createApp();
 
 let adminToken = '';
 let employeeId = '';
-let employeeEmail = 'saman.kumara@lesstaxi.com';
+let employeeEmail = 'saman.kumara@workpulse.com';
 let employeeTempPassword = '';
 let employeeToken = '';
 let employee2Token = '';
 
-describe('LessTaxi HR & Attendance API - Integration Tests', () => {
+describe('WorkPulse HR & Attendance API - Integration Tests', () => {
   beforeAll(async () => {
     mongoServer = await MongoMemoryServer.create();
-    await mongoose.connect(mongoServer.getUri('lesstaxi_hr_test'));
+    await mongoose.connect(mongoServer.getUri('workpulse_hr_test'));
 
     // Ensure indexes (including partial unique index on open attendance sessions) are built
     await User.syncIndexes();
@@ -32,8 +32,8 @@ describe('LessTaxi HR & Attendance API - Integration Tests', () => {
     await User.create({
       employeeId: 'ADM-001',
       fullName: 'Test Admin',
-      email: 'admin@lesstaxi.com',
-      phoneNumber: '+94 71 636 6247',
+      email: 'admin@workpulse.com',
+      phoneNumber: '+94 11 234 5678',
       department: 'Human Resources',
       designation: 'HR Administrator',
       role: 'admin',
@@ -59,14 +59,14 @@ describe('LessTaxi HR & Attendance API - Integration Tests', () => {
 
   it('POST /api/auth/login rejects invalid credentials and accepts valid admin credentials', async () => {
     const badRes = await request(app).post('/api/auth/login').send({
-      email: 'admin@lesstaxi.com',
+      email: 'admin@workpulse.com',
       password: 'WrongPassword1'
     });
     expect(badRes.status).toBe(401);
     expect(badRes.body.success).toBe(false);
 
     const goodRes = await request(app).post('/api/auth/login').send({
-      email: 'admin@lesstaxi.com',
+      email: 'admin@workpulse.com',
       password: 'Admin@1234'
     });
     expect(goodRes.status).toBe(200);
@@ -220,7 +220,7 @@ describe('LessTaxi HR & Attendance API - Integration Tests', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .send({
         fullName: 'Amaya Perera',
-        email: 'amaya.perera@lesstaxi.com',
+        email: 'amaya.perera@workpulse.com',
         phoneNumber: '+94 71 555 8899',
         department: 'Operations',
         designation: 'Coordinator'
@@ -228,7 +228,7 @@ describe('LessTaxi HR & Attendance API - Integration Tests', () => {
     expect(createEmp2.status).toBe(201);
 
     const loginEmp2 = await request(app).post('/api/auth/login').send({
-      email: 'amaya.perera@lesstaxi.com',
+      email: 'amaya.perera@workpulse.com',
       password: createEmp2.body.data.temporaryPassword
     });
     const changeEmp2 = await request(app)

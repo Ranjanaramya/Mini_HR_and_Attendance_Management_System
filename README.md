@@ -1,6 +1,6 @@
-# LessTaxi — HR & Attendance Management System
+# WorkPulse — HR & Attendance Management System
 
-An internal workforce operations web application built for **Less Taxi Private Limited** to manage employee accounts, record server-verified daily attendance across multiple shifts, and generate monthly working hours reports.
+An internal workforce operations web application designed for growing organizations to manage employee accounts, record server-verified daily attendance across multiple shifts, and generate monthly working hours reports.
 
 ---
 
@@ -163,16 +163,16 @@ An internal workforce operations web application built for **Less Taxi Private L
 | --- | --- | --- | --- |
 | `NODE_ENV` | Yes | Runtime environment | `development` / `production` |
 | `PORT` | Yes | Express server port | `5000` |
-| `MONGODB_URI` | Yes | MongoDB Atlas connection URI | `mongodb+srv://<user>:<pass>@cluster.mongodb.net/lesstaxi_hr` |
+| `MONGODB_URI` | Yes | MongoDB Atlas connection URI | `mongodb+srv://<user>:<pass>@cluster.mongodb.net/workpulse_hr` |
 | `USE_IN_MEMORY_DB` | No | Set `true` only for zero-setup local demo without MongoDB | `false` |
 | `JWT_SECRET` | Yes | Strong random signing secret (32+ chars) | `<random-secret>` |
 | `JWT_EXPIRES_IN` | No | Access token expiry duration | `1d` |
 | `BCRYPT_SALT_ROUNDS` | No | Password hashing cost factor | `12` |
 | `CORS_ORIGIN` | Yes | Allowed frontend origin(s), comma-separated | `http://localhost:3000` |
 | `APP_TIMEZONE` | No | Timezone for `YYYY-MM-DD` daily grouping | `Asia/Colombo` |
-| `SEED_ADMIN_EMAIL` | No | Initial admin email for `npm run seed` | `admin@lesstaxi.com` |
+| `SEED_ADMIN_EMAIL` | No | Initial admin email for `npm run seed` | `admin@workpulse.com` |
 | `SEED_ADMIN_PASSWORD` | No | Initial admin password for `npm run seed` | `Admin@1234` |
-| `SEED_ADMIN_NAME` | No | Initial admin display name | `LessTaxi Administrator` |
+| `SEED_ADMIN_NAME` | No | Initial admin display name | `HR Administrator` |
 
 ### Frontend (`frontend/.env.local`)
 | Variable | Required | Description | Example |
@@ -235,9 +235,9 @@ After running `npm run seed`, the following accounts are provisioned for local d
 
 | Role | Email | Password | Notes |
 | --- | --- | --- | --- |
-| **Administrator** | `admin@lesstaxi.com` | `Admin@1234` | Full access to Admin Dashboard, Employee Management, and Monthly Reports |
-| **Employee (Active)** | `nimal.perera@lesstaxi.com` | `Employee@1234` | Active staff account with seeded multi-session attendance history |
-| **Employee (First Login)** | `kavindi.silva@lesstaxi.com` | `TempPass@123` | Provisioned with a temporary password to enforce first-login password setup |
+| **Administrator** | `admin@workpulse.com` | `Admin@1234` | Full access to Admin Dashboard, Employee Management, and Monthly Reports |
+| **Employee (Active)** | `nimal.perera@workpulse.com` | `Employee@1234` | Active staff account with seeded multi-session attendance history |
+| **Employee (First Login)** | `kavindi.silva@workpulse.com` | `TempPass@123` | Provisioned with a temporary password to enforce first-login password setup |
 
 > **Security Note:** These seed accounts are intended for local development and staging environments only. Always rotate default passwords and secrets before production deployment.
 

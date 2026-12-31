@@ -64,10 +64,10 @@ export default function LoginPage() {
         <div className="relative z-10">
           <div className="flex items-center gap-3">
             <div className="h-11 w-11 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center text-base shadow-md">
-              LT
+              WP
             </div>
             <div>
-              <p className="text-lg font-bold tracking-tight">LessTaxi</p>
+              <p className="text-lg font-bold tracking-tight">WorkPulse</p>
               <p className="text-xs text-navy-200 uppercase tracking-widest">
                 HR & Attendance Portal
               </p>
@@ -119,7 +119,7 @@ export default function LoginPage() {
         </div>
 
         <p className="relative z-10 text-xs text-navy-300">
-          © {new Date().getFullYear()} Less Taxi Private Limited · Internal HR System
+          © {new Date().getFullYear()} WorkPulse Technologies · Internal HR System
         </p>
       </div>
 
@@ -129,10 +129,10 @@ export default function LoginPage() {
           {/* Mobile brand header */}
           <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
             <div className="h-10 w-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-sm shadow">
-              LT
+              WP
             </div>
             <div>
-              <p className="text-base font-bold text-navy-900">LessTaxi HR</p>
+              <p className="text-base font-bold text-navy-900">WorkPulse HR</p>
               <p className="text-xs text-slate-500">Attendance Management System</p>
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function LoginPage() {
             <div>
               <h2 className="text-2xl font-bold text-navy-900 tracking-tight">Sign in</h2>
               <p className="mt-1.5 text-sm text-slate-500">
-                Enter your LessTaxi work email and password to access your account.
+                Enter your work email and password to access your account.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ export default function LoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@lesstaxi.com"
+                    placeholder="name@workpulse.com"
                     className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700 transition"
                   />
                 </div>

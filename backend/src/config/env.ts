@@ -11,7 +11,7 @@ const envSchema = z.object({
   MONGODB_URI: z
     .string()
     .min(1)
-    .default(isTest ? 'mongodb://127.0.0.1:27017/lesstaxi_hr_test' : 'mongodb://127.0.0.1:27017/lesstaxi_hr'),
+    .default(isTest ? 'mongodb://127.0.0.1:27017/workpulse_hr_test' : 'mongodb://127.0.0.1:27017/workpulse_hr'),
   USE_IN_MEMORY_DB: z
     .enum(['true', 'false'])
     .default('false')
@@ -21,16 +21,16 @@ const envSchema = z.object({
     .min(16, 'JWT_SECRET must be at least 16 characters long')
     .default(
       isTest
-        ? 'lesstaxi-test-jwt-secret-key-minimum-32-chars'
-        : 'lesstaxi-dev-jwt-secret-change-in-production'
+        ? 'workpulse-test-jwt-secret-key-minimum-32-chars'
+        : 'workpulse-dev-jwt-secret-change-in-production'
     ),
   JWT_EXPIRES_IN: z.string().min(1).default('1d'),
   BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(4).max(15).default(isTest ? 4 : 12),
   CORS_ORIGIN: z.string().min(1).default('http://localhost:3000'),
   APP_TIMEZONE: z.string().min(1).default('Asia/Colombo'),
-  SEED_ADMIN_EMAIL: z.string().email().default('admin@lesstaxi.com'),
+  SEED_ADMIN_EMAIL: z.string().email().default('admin@workpulse.com'),
   SEED_ADMIN_PASSWORD: z.string().min(8).default('Admin@1234'),
-  SEED_ADMIN_NAME: z.string().min(2).default('LessTaxi Administrator')
+  SEED_ADMIN_NAME: z.string().min(2).default('HR Administrator')
 });
 
 const parsed = envSchema.safeParse(process.env);
