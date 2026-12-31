@@ -1,6 +1,6 @@
-# LessTaxi — Mini HR & Attendance Management System
+# LessTaxi — HR & Attendance Management System
 
-A full-stack web application built for the **LessTaxi Software Engineer Trainee Technical Assignment**. It enables HR administrators to manage employee accounts and review monthly attendance reports, while employees securely record their daily working hours across multiple work sessions.
+An internal workforce operations web application built for **Less Taxi Private Limited** to manage employee accounts, record server-verified daily attendance across multiple shifts, and generate monthly working hours reports.
 
 ---
 
@@ -190,8 +190,8 @@ A full-stack web application built for the **LessTaxi Software Engineer Trainee 
 
 ### 1. Clone the Repository
 ```bash
-git clone <your-github-repo-url>
-cd <repo-folder>
+git clone https://github.com/Ranjanaramya/Mini_HR_and_Attendance_Management_System.git
+cd Mini_HR_and_Attendance_Management_System
 ```
 
 ### 2. Configure & Run Backend
@@ -229,15 +229,17 @@ The test suite uses `mongodb-memory-server`, `vitest`, and `supertest` to verify
 
 ---
 
-## Sample Test Credentials (After Running `npm run seed`)
+## Default Seed Accounts (Development & Staging)
+
+After running `npm run seed`, the following accounts are provisioned for local development and staging verification:
 
 | Role | Email | Password | Notes |
 | --- | --- | --- | --- |
 | **Administrator** | `admin@lesstaxi.com` | `Admin@1234` | Full access to Admin Dashboard, Employee Management, and Monthly Reports |
-| **Employee (Active)** | `nimal.perera@lesstaxi.com` | `Employee@1234` | Ready to check in/out with seeded multi-session history |
-| **Employee (First Login)** | `kavindi.silva@lesstaxi.com` | `TempPass@123` | Demonstrates mandatory password change on first login |
+| **Employee (Active)** | `nimal.perera@lesstaxi.com` | `Employee@1234` | Active staff account with seeded multi-session attendance history |
+| **Employee (First Login)** | `kavindi.silva@lesstaxi.com` | `TempPass@123` | Provisioned with a temporary password to enforce first-login password setup |
 
-> Use test credentials only for review. Update secrets and passwords before any production usage.
+> **Security Note:** These seed accounts are intended for local development and staging environments only. Always rotate default passwords and secrets before production deployment.
 
 ---
 
@@ -256,11 +258,10 @@ The test suite uses `mongodb-memory-server`, `vitest`, and `supertest` to verify
 
 ---
 
-## Application Screenshots
+## Core Application Workflows
 
-> Attach screenshots of the key workflows below before submission:
-> 1. Login & First-Login Forced Password Change
-> 2. Admin Dashboard & Today's Activity Feed
-> 3. Admin Employee Directory & Temporary Password Modal
-> 4. Employee Attendance Check-In / Check-Out & Multiple Sessions
-> 5. Admin Monthly Attendance Report & CSV Export
+1. **Authentication & First-Login Security** — Role-aware login with mandatory temporary password replacement on initial employee sign-in.
+2. **Admin Operations Dashboard** — Organization-wide KPI summary cards, 7-day working hours trend chart, and Today's Live Activity feed.
+3. **Employee Lifecycle Management** — Searchable directory with employee creation, one-time temporary password generation, profile management, deactivation/reactivation, and password resets.
+4. **Employee Attendance Portal** — One-click Check In / Check Out with live session timer, multiple daily shifts, today's timeline, and monthly history.
+5. **Monthly Attendance Reports & Export** — Employee-wise monthly breakdown with daily session tables, total working hours, and one-click CSV export.

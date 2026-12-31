@@ -20,7 +20,7 @@ let employeeTempPassword = '';
 let employeeToken = '';
 let employee2Token = '';
 
-describe('LessTaxi Mini HR & Attendance API - Integration Tests', () => {
+describe('LessTaxi HR & Attendance API - Integration Tests', () => {
   beforeAll(async () => {
     mongoServer = await MongoMemoryServer.create();
     await mongoose.connect(mongoServer.getUri('lesstaxi_hr_test'));
@@ -85,7 +85,7 @@ describe('LessTaxi Mini HR & Attendance API - Integration Tests', () => {
         email: employeeEmail,
         phoneNumber: '+94 77 123 4567',
         department: 'Engineering',
-        designation: 'Software Engineer Trainee'
+        designation: 'Software Engineer'
       });
 
     expect(res.status).toBe(201);

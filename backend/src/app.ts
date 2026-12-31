@@ -41,7 +41,7 @@ export function createApp() {
   app.get('/', (_req, res) => {
     res.status(200).json({
       success: true,
-      message: 'LessTaxi Mini HR & Attendance Management System API',
+      message: 'LessTaxi HR & Attendance Management System API',
       docs: '/api/health'
     });
   });

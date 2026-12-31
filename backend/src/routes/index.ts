@@ -10,7 +10,7 @@ const router = Router();
 router.get('/health', (_req, res) => {
   res.status(200).json({
     success: true,
-    message: 'LessTaxi Mini HR & Attendance API is running.',
+    message: 'LessTaxi HR & Attendance API is running.',
     data: {
       status: 'ok',
       database: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
