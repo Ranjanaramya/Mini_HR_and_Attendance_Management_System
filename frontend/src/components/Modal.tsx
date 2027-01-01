@@ -33,7 +33,7 @@ export function Modal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="fixed inset-0 bg-navy-950/55 backdrop-blur-xs" onClick={onClose} />
+      <div className="fixed inset-0 bg-navy-950/55 backdrop-blur-sm" onClick={onClose} />
       <div
         role="dialog"
         aria-modal="true"

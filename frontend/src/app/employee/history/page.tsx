@@ -47,13 +47,26 @@ export default function EmployeeHistoryPage() {
         title="My Attendance History"
         subtitle="Review your personal check-in/check-out records and monthly working hours"
         actions={
-          <input
-            type="month"
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(e.target.value)}
-            aria-label="Select month"
-            className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-medium text-navy-900 focus:outline-none focus:border-navy-700"
-          />
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedMonth(getCurrentMonthInput())}
+              className={`hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-semibold transition ${
+                selectedMonth === getCurrentMonthInput()
+                  ? 'bg-navy-900 text-white'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              This Month
+            </button>
+            <input
+              type="month"
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+              aria-label="Select month"
+              className="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-navy-900 focus:outline-none focus:border-navy-700"
+            />
+          </div>
         }
       >
         {error && (
