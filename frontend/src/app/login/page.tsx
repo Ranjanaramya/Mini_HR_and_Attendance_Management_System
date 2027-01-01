@@ -95,14 +95,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] bg-[#f4f6fa]">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] bg-[#f4f6fa]">
       {/* Brand panel */}
-      <aside className="hidden lg:flex flex-col justify-between bg-navy-900 text-white px-12 py-10 relative overflow-hidden">
+      <aside className="hidden lg:flex flex-col justify-between bg-navy-900 text-white px-10 xl:px-12 py-7 relative overflow-hidden">
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-navy-500/20 blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex items-center gap-3">
-          <div className="h-11 w-11 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center shadow-md">
+          <div className="h-10 w-10 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center shadow-md">
             WP
           </div>
           <div>
@@ -111,40 +111,42 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-md">
-          <h1 className="text-4xl font-bold leading-tight tracking-tight">
+        <div className="relative z-10 max-w-md my-auto py-4">
+          <h1 className="text-3xl xl:text-4xl font-bold leading-tight tracking-tight">
             Your workday,
             <br />
             <span className="text-gold-400">simplified.</span>
           </h1>
-          <p className="mt-4 text-base text-navy-200 leading-relaxed">
+          <p className="mt-3 text-sm xl:text-base text-navy-200 leading-relaxed">
             Check in, check out and keep track of your working hours, all in one friendly place.
           </p>
 
-          <ul className="mt-10 space-y-6">
+          <ul className="mt-6 space-y-4">
             {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-start gap-4">
-                <span className="h-10 w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
-                  <Icon className="h-5 w-5 text-gold-400" />
+              <li key={title} className="flex items-start gap-3.5">
+                <span className="h-9 w-9 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                  <Icon className="h-4 w-4 text-gold-400" />
                 </span>
                 <div>
-                  <p className="font-semibold text-white">{title}</p>
-                  <p className="text-sm text-navy-200 mt-0.5 leading-relaxed">{text}</p>
+                  <p className="text-sm font-semibold text-white">{title}</p>
+                  <p className="text-xs xl:text-sm text-navy-200 mt-0.5 leading-relaxed">{text}</p>
                 </div>
               </li>
             ))}
           </ul>
         </div>
 
-        <p className="relative z-10 text-xs text-navy-300">
-          © {new Date().getFullYear()} WorkPulse Technologies
-        </p>
+        <div className="relative z-10 pt-4 border-t border-white/10 text-center">
+          <p className="text-xs text-navy-300">
+            © {new Date().getFullYear()} WorkPulse Technologies
+          </p>
+        </div>
       </aside>
 
       {/* Sign-in panel */}
-      <main className="flex items-center justify-center px-5 py-10 sm:px-10">
+      <main className="flex items-center justify-center px-5 py-6 sm:px-10 overflow-y-auto">
         <div className="w-full max-w-md">
-          <div className="lg:hidden flex items-center gap-3 mb-8">
+          <div className="lg:hidden flex items-center gap-3 mb-6">
             <div className="h-10 w-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-sm shadow">
               WP
             </div>
@@ -154,7 +156,7 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-navy-900/5 p-7 sm:p-9">
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-navy-900/5 p-7 sm:p-8">
             <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
               Welcome back
             </h2>
