@@ -1,7 +1,28 @@
+import dns from 'dns';
 import mongoose from 'mongoose';
 import { env } from './env';
 
 let memoryServer: { stop: () => Promise<boolean> } | null = null;
+
+async function connectWithSrvFallback(uri: string): Promise<void> {
+  try {
+    await mongoose.connect(uri);
+  } catch (err) {
+    const dnsErr = err as { syscall?: string; code?: string };
+    const isSrvLookupFailure =
+      uri.startsWith('mongodb+srv://') &&
+      dnsErr?.syscall === 'querySrv' &&
+      (dnsErr.code === 'ECONNREFUSED' || dnsErr.code === 'ETIMEOUT' || dnsErr.code === 'ENOTFOUND');
+
+    if (!isSrvLookupFailure) {
+      throw err;
+    }
+
+    console.warn('[DB] Default DNS refused SRV lookup; retrying with public DNS (8.8.8.8, 1.1.1.1)');
+    dns.setServers(['8.8.8.8', '1.1.1.1']);
+    await mongoose.connect(uri);
+  }
+}
 
 export async function connectDatabase(): Promise<{ uri: string; isInMemory: boolean }> {
   let uri = env.MONGODB_URI;
@@ -17,7 +38,7 @@ export async function connectDatabase(): Promise<{ uri: string; isInMemory: bool
   }
 
   mongoose.set('strictQuery', true);
-  await mongoose.connect(uri);
+  await connectWithSrvFallback(uri);
   console.log(`[DB] Connected to MongoDB (${isInMemory ? 'in-memory' : 'configured URI'})`);
 
   return { uri, isInMemory };
