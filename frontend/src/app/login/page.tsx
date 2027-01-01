@@ -60,6 +60,17 @@ export default function LoginPage() {
     setCapsLockOn(e.getModifierState('CapsLock'));
   };
 
+  if (!loading && user) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f4f6fa]">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-9 w-9 rounded-full border-3 border-navy-200 border-t-navy-800 animate-spin" />
+          <p className="text-sm font-medium text-slate-600">Opening your workspace...</p>
+        </div>
+      </div>
+    );
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);

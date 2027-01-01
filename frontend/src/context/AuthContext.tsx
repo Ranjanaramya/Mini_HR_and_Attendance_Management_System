@@ -46,6 +46,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     void refreshUser();
+
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === 'workpulse_hr_token') {
+        void refreshUser();
+      }
+    };
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, [refreshUser]);
 
   const login = useCallback(async (email: string, password: string): Promise<User> => {
