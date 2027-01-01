@@ -87,6 +87,12 @@ function EmployeesContent() {
     return () => clearTimeout(timer);
   }, [search]);
 
+  useEffect(() => {
+    if (banner?.type !== 'success') return;
+    const timer = setTimeout(() => setBanner(null), 5000);
+    return () => clearTimeout(timer);
+  }, [banner]);
+
   const fetchEmployees = useCallback(async () => {
     setLoading(true);
     try {
@@ -365,7 +371,7 @@ function EmployeesContent() {
         </div>
 
         {/* Employee Table */}
-        <div className="bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
           {loading ? (
             <div className="p-10 text-center text-sm text-slate-500">Loading employees...</div>
           ) : !data || data.employees.length === 0 ? (
@@ -374,6 +380,19 @@ function EmployeesContent() {
               <p className="text-xs text-slate-500 mt-1">
                 Try adjusting your search query or add a new employee account.
               </p>
+              {(search || statusFilter !== 'all' || departmentFilter !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('');
+                    setStatusFilter('all');
+                    setDepartmentFilter('all');
+                  }}
+                  className="mt-4 inline-flex items-center px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 text-navy-800 hover:bg-slate-50 transition"
+                >
+                  Clear filters
+                </button>
+              )}
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -432,21 +451,23 @@ function EmployeesContent() {
                         </div>
                       </td>
                       <td className="py-3.5 px-5">
-                        <div className="flex items-center justify-end gap-1">
+                        <div className="flex items-center justify-end gap-1.5">
                           <Link
                             href={`/admin/employees/${emp.id}`}
                             title="View Profile"
-                            className="p-2 rounded-lg text-slate-500 hover:text-navy-900 hover:bg-navy-50 transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-navy-900 hover:bg-navy-50 transition"
                           >
-                            <Eye className="h-4 w-4" />
+                            <Eye className="h-3.5 w-3.5" />
+                            <span className="hidden xl:inline">View</span>
                           </Link>
                           <button
                             type="button"
                             onClick={() => openEditModal(emp)}
                             title="Edit Employee"
-                            className="p-2 rounded-lg text-slate-500 hover:text-navy-900 hover:bg-navy-50 transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-navy-900 hover:bg-navy-50 transition"
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Pencil className="h-3.5 w-3.5" />
+                            <span className="hidden xl:inline">Edit</span>
                           </button>
                           <button
                             type="button"

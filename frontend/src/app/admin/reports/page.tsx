@@ -144,18 +144,46 @@ function AdminReportsContent() {
             </div>
 
             <div>
-              <label
-                htmlFor="monthSelect"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5"
-              >
-                Select Month
-              </label>
+              <div className="flex items-center justify-between mb-1.5">
+                <label
+                  htmlFor="monthSelect"
+                  className="block text-xs font-semibold uppercase tracking-wider text-slate-500"
+                >
+                  Select Month
+                </label>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedMonth(getCurrentMonthInput())}
+                    className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition ${
+                      selectedMonth === getCurrentMonthInput()
+                        ? 'bg-navy-900 text-white'
+                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    }`}
+                  >
+                    This Month
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const d = new Date();
+                      d.setMonth(d.getMonth() - 1);
+                      setSelectedMonth(
+                        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+                      );
+                    }}
+                    className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"
+                  >
+                    Last Month
+                  </button>
+                </div>
+              </div>
               <input
                 id="monthSelect"
                 type="month"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700"
               />
             </div>
           </div>

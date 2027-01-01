@@ -2,9 +2,38 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AlertCircle, Clock, Eye, EyeOff, Lock, Mail, ShieldCheck, Users } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CalendarCheck,
+  Clock,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  ShieldCheck
+} from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ApiError } from '@/lib/api';
+
+const HIGHLIGHTS = [
+  {
+    icon: Clock,
+    title: 'One-tap check-in',
+    text: 'Start and end your work sessions with a single click, morning or evening.'
+  },
+  {
+    icon: CalendarCheck,
+    title: 'Hours at a glance',
+    text: 'See daily totals and monthly working hours without any spreadsheets.'
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Secure by default',
+    text: 'Role-based access, encrypted passwords and server-verified timestamps.'
+  }
+];
 
 export default function LoginPage() {
   const { user, loading, login } = useAuth();
@@ -13,6 +42,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [capsLockOn, setCapsLockOn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,6 +55,10 @@ export default function LoginPage() {
       }
     }
   }, [user, loading, router]);
+
+  const handlePasswordKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    setCapsLockOn(e.getModifierState('CapsLock'));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,9 +81,13 @@ export default function LoginPage() {
       }
     } catch (err) {
       if (err instanceof ApiError) {
-        setError(err.message);
+        setError(
+          err.code === 'INVALID_CREDENTIALS'
+            ? 'That email and password combination did not match. Please check and try again.'
+            : err.message
+        );
       } else {
-        setError('Unable to sign in. Please check your credentials and try again.');
+        setError('Unable to sign in right now. Please try again in a moment.');
       }
     } finally {
       setSubmitting(false);
@@ -57,133 +95,110 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex bg-[#f4f6fa]">
-      {/* Left branding panel */}
-      <div className="hidden lg:flex lg:w-[46%] bg-navy-900 text-white p-12 flex-col justify-between relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(217,155,38,0.16),transparent_55%)]" />
-        <div className="relative z-10">
-          <div className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center text-base shadow-md">
-              WP
-            </div>
-            <div>
-              <p className="text-lg font-bold tracking-tight">WorkPulse</p>
-              <p className="text-xs text-navy-200 uppercase tracking-widest">
-                HR & Attendance Portal
-              </p>
-            </div>
-          </div>
+    <div className="min-h-screen grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] bg-[#f4f6fa]">
+      {/* Brand panel */}
+      <aside className="hidden lg:flex flex-col justify-between bg-navy-900 text-white px-12 py-10 relative overflow-hidden">
+        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 h-64 w-64 rounded-full bg-navy-500/20 blur-3xl pointer-events-none" />
 
-          <div className="mt-16 max-w-md">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-gold-400 text-xs font-semibold tracking-wide">
-              Workforce Operations Platform
-            </span>
-            <h1 className="mt-5 text-3xl xl:text-4xl font-bold leading-tight tracking-tight">
-              Simple, secure attendance & employee management.
-            </h1>
-            <p className="mt-4 text-sm text-navy-200 leading-relaxed">
-              Manage employee records, track multi-session daily check-ins with server-verified
-              timestamps, and generate monthly working hour reports in one unified portal.
-            </p>
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="h-11 w-11 rounded-xl bg-gold-500 text-navy-950 font-extrabold flex items-center justify-center shadow-md">
+            WP
           </div>
-
-          <div className="mt-12 space-y-4 max-w-md">
-            <div className="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-xl p-4">
-              <ShieldCheck className="h-5 w-5 text-gold-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-semibold text-white">Role-Based Access Control</p>
-                <p className="text-xs text-navy-200 mt-0.5">
-                  Dedicated Admin and Employee workspaces with mandatory first-login password setup.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-xl p-4">
-              <Clock className="h-5 w-5 text-gold-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-semibold text-white">Server-Verified Sessions</p>
-                <p className="text-xs text-navy-200 mt-0.5">
-                  Supports morning and evening shifts with strict backend check-in/out validation.
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3.5 bg-white/5 border border-white/10 rounded-xl p-4">
-              <Users className="h-5 w-5 text-gold-400 shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-semibold text-white">Monthly Attendance Analytics</p>
-                <p className="text-xs text-navy-200 mt-0.5">
-                  Review daily totals, monthly working hours, and export CSV reports anytime.
-                </p>
-              </div>
-            </div>
+          <div>
+            <p className="text-lg font-bold tracking-tight">WorkPulse</p>
+            <p className="text-xs text-navy-200">HR &amp; Attendance Portal</p>
           </div>
         </div>
 
-        <p className="relative z-10 text-xs text-navy-300">
-          © {new Date().getFullYear()} WorkPulse Technologies · Internal HR System
-        </p>
-      </div>
+        <div className="relative z-10 max-w-md">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight">
+            Your workday,
+            <br />
+            <span className="text-gold-400">simplified.</span>
+          </h1>
+          <p className="mt-4 text-base text-navy-200 leading-relaxed">
+            Check in, check out and keep track of your working hours, all in one friendly place.
+          </p>
 
-      {/* Right login card */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-10">
+          <ul className="mt-10 space-y-6">
+            {HIGHLIGHTS.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="flex items-start gap-4">
+                <span className="h-10 w-10 shrink-0 rounded-full bg-white/10 flex items-center justify-center">
+                  <Icon className="h-5 w-5 text-gold-400" />
+                </span>
+                <div>
+                  <p className="font-semibold text-white">{title}</p>
+                  <p className="text-sm text-navy-200 mt-0.5 leading-relaxed">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="relative z-10 text-xs text-navy-300">
+          © {new Date().getFullYear()} WorkPulse Technologies
+        </p>
+      </aside>
+
+      {/* Sign-in panel */}
+      <main className="flex items-center justify-center px-5 py-10 sm:px-10">
         <div className="w-full max-w-md">
-          {/* Mobile brand header */}
-          <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
+          <div className="lg:hidden flex items-center gap-3 mb-8">
             <div className="h-10 w-10 rounded-xl bg-navy-900 text-gold-400 font-extrabold flex items-center justify-center text-sm shadow">
               WP
             </div>
             <div>
-              <p className="text-base font-bold text-navy-900">WorkPulse HR</p>
-              <p className="text-xs text-slate-500">Attendance Management System</p>
+              <p className="text-base font-bold text-navy-900">WorkPulse</p>
+              <p className="text-xs text-slate-500">HR &amp; Attendance Portal</p>
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-lg shadow-navy-900/5 p-7 sm:p-8">
-            <div>
-              <h2 className="text-2xl font-bold text-navy-900 tracking-tight">Sign in</h2>
-              <p className="mt-1.5 text-sm text-slate-500">
-                Enter your work email and password to access your account.
-              </p>
-            </div>
+          <div className="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-navy-900/5 p-7 sm:p-9">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy-900 tracking-tight">
+              Welcome back
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              Sign in with your work email to continue.
+            </p>
 
             {error && (
-              <div className="mt-5 rounded-xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5 text-sm text-rose-800">
+              <div
+                role="alert"
+                className="mt-6 rounded-xl bg-rose-50 border border-rose-200 p-3.5 flex items-start gap-2.5 text-sm text-rose-800"
+              >
                 <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
               <div>
-                <label
-                  htmlFor="email"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
-                >
-                  Email Address
+                <label htmlFor="email" className="form-label">
+                  Work email
                 </label>
                 <div className="relative">
-                  <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="email"
                     type="email"
                     autoComplete="email"
+                    autoFocus
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@workpulse.com"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700 transition"
+                    placeholder="you@company.com"
+                    className="form-input pl-10"
                   />
                 </div>
               </div>
 
               <div>
-                <label
-                  htmlFor="password"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5"
-                >
+                <label htmlFor="password" className="form-label">
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
@@ -191,45 +206,52 @@ export default function LoginPage() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    onKeyUp={handlePasswordKey}
+                    onKeyDown={handlePasswordKey}
                     placeholder="Enter your password"
-                    className="w-full pl-10 pr-11 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-navy-700/20 focus:border-navy-700 transition"
+                    className="form-input pl-10 pr-11"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
+                {capsLockOn && (
+                  <p className="mt-1.5 text-xs font-medium text-amber-700">Caps Lock is on.</p>
+                )}
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-navy-400 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2"
+                className="w-full h-12 rounded-xl bg-navy-900 hover:bg-navy-800 disabled:bg-navy-400 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>
-                    <span className="h-4 w-4 rounded-full border-2 border-white/40 border-t-white animate-spin" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                     <span>Signing in...</span>
                   </>
                 ) : (
-                  <span>Sign In</span>
+                  <>
+                    <span>Sign in</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </>
                 )}
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-              <p className="text-xs text-slate-500">
-                Employee accounts are provisioned by HR Administrators. Contact HR if you need
-                access or a password reset.
-              </p>
-            </div>
+            <p className="mt-7 text-center text-xs text-slate-500 leading-relaxed">
+              Forgot your password or need an account?
+              <br />
+              Your HR administrator can issue you a temporary password.
+            </p>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
