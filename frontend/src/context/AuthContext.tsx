@@ -45,6 +45,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    // Unregister any leftover Service Workers from other local projects on localhost:3000
+    if (
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+      'serviceWorker' in navigator
+    ) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) => {
+          registrations.forEach((registration) => {
+            void registration.unregister();
+          });
+        })
+        .catch(() => {
+          // Ignore service worker cleanup errors
+        });
+    }
+
     void refreshUser();
 
     const handleStorageChange = (event: StorageEvent) => {
