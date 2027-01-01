@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   AlertCircle,
@@ -45,14 +45,15 @@ export default function LoginPage() {
   const [capsLockOn, setCapsLockOn] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const redirectedRef = useRef(false);
 
   useEffect(() => {
-    if (!loading && user) {
-      if (user.mustChangePassword) {
-        router.replace('/change-password');
-      } else {
-        router.replace(user.role === 'admin' ? '/admin' : '/employee');
-      }
+    if (loading || !user || redirectedRef.current) return;
+    redirectedRef.current = true;
+    if (user.mustChangePassword) {
+      router.replace('/change-password');
+    } else {
+      router.replace(user.role === 'admin' ? '/admin' : '/employee');
     }
   }, [user, loading, router]);
 

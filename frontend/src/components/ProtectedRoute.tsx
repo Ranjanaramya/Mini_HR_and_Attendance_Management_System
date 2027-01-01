@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import { UserRole } from '@/types';
@@ -30,6 +30,7 @@ export function ProtectedRoute({
   const { user, loading } = useAuth();
   const router = useRouter();
   const allowedRolesKey = allowedRoles ? allowedRoles.join(',') : '';
+  const redirectedTargetRef = useRef<string | null>(null);
 
   const isAllowedRole =
     !allowedRoles || (user ? allowedRoles.includes(user.role) : false);
@@ -38,18 +39,20 @@ export function ProtectedRoute({
   useEffect(() => {
     if (loading) return;
 
+    let target: string | null = null;
     if (!user) {
-      router.replace('/login');
-      return;
+      target = '/login';
+    } else if (needsPasswordChange) {
+      target = '/change-password';
+    } else if (!isAllowedRole) {
+      target = user.role === 'admin' ? '/admin' : '/employee';
     }
 
-    if (needsPasswordChange) {
-      router.replace('/change-password');
-      return;
-    }
-
-    if (!isAllowedRole) {
-      router.replace(user.role === 'admin' ? '/admin' : '/employee');
+    if (target && redirectedTargetRef.current !== target) {
+      redirectedTargetRef.current = target;
+      router.replace(target);
+    } else if (!target) {
+      redirectedTargetRef.current = null;
     }
   }, [user, loading, allowedRolesKey, isAllowedRole, needsPasswordChange, router]);
 
