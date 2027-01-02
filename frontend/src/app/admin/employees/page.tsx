@@ -20,6 +20,7 @@ import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { StatusBadge } from '@/components/StatusBadge';
 import { TempPasswordModal } from '@/components/TempPasswordModal';
 import { ApiError, apiRequest } from '@/lib/api';
+import { validatePhoneNumber } from '@/lib/validation';
 import { EmployeeListItem, EmployeeListResponse, User } from '@/types';
 
 interface EmployeeFormState {
@@ -55,6 +56,7 @@ function EmployeesContent() {
   const [addOpen, setAddOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<EmployeeListItem | null>(null);
   const [form, setForm] = useState<EmployeeFormState>(EMPTY_FORM);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -119,6 +121,7 @@ function EmployeesContent() {
 
   const openAddModal = () => {
     setForm(EMPTY_FORM);
+    setPhoneError(null);
     setFormError(null);
     setAddOpen(true);
   };
@@ -133,12 +136,28 @@ function EmployeesContent() {
       department: emp.department,
       designation: emp.designation
     });
+    setPhoneError(null);
     setFormError(null);
+  };
+
+  const handlePhoneChange = (value: string) => {
+    setForm((prev) => ({ ...prev, phoneNumber: value }));
+    if (phoneError) {
+      setPhoneError(validatePhoneNumber(value));
+    }
   };
 
   const handleCreateEmployee = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
+
+    const phoneValidationMsg = validatePhoneNumber(form.phoneNumber);
+    if (phoneValidationMsg) {
+      setPhoneError(phoneValidationMsg);
+      return;
+    }
+    setPhoneError(null);
+
     setSaving(true);
     try {
       const payload = {
@@ -179,6 +198,14 @@ function EmployeesContent() {
     e.preventDefault();
     if (!editTarget) return;
     setFormError(null);
+
+    const phoneValidationMsg = validatePhoneNumber(form.phoneNumber);
+    if (phoneValidationMsg) {
+      setPhoneError(phoneValidationMsg);
+      return;
+    }
+    setPhoneError(null);
+
     setSaving(true);
     try {
       await apiRequest(`/employees/${editTarget.id}`, {
@@ -571,13 +598,27 @@ function EmployeesContent() {
                   Phone Number *
                 </label>
                 <input
-                  type="text"
+                  type="tel"
+                  inputMode="tel"
                   required
                   value={form.phoneNumber}
-                  onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
-                  placeholder="+94 77 123 4567"
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-700"
+                  onChange={(e) => handlePhoneChange(e.target.value)}
+                  onBlur={() => setPhoneError(validatePhoneNumber(form.phoneNumber))}
+                  placeholder="+94 77 123 4567 or 0771234567"
+                  aria-invalid={Boolean(phoneError)}
+                  className={`w-full px-3 py-2 rounded-lg border text-sm focus:outline-none ${
+                    phoneError
+                      ? 'border-rose-400 focus:border-rose-600'
+                      : 'border-slate-300 focus:border-navy-700'
+                  }`}
                 />
+                {phoneError ? (
+                  <p className="mt-1 text-xs text-rose-600">{phoneError}</p>
+                ) : (
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    Standard format: +94 77 123 4567 or 0771234567
+                  </p>
+                )}
               </div>
             </div>
 
@@ -688,12 +729,21 @@ function EmployeesContent() {
                   Phone Number *
                 </label>
                 <input
-                  type="text"
+                  type="tel"
+                  inputMode="tel"
                   required
                   value={form.phoneNumber}
-                  onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-navy-700"
+                  onChange={(e) => handlePhoneChange(e.target.value)}
+                  onBlur={() => setPhoneError(validatePhoneNumber(form.phoneNumber))}
+                  placeholder="+94 77 123 4567 or 0771234567"
+                  aria-invalid={Boolean(phoneError)}
+                  className={`w-full px-3 py-2 rounded-lg border text-sm focus:outline-none ${
+                    phoneError
+                      ? 'border-rose-400 focus:border-rose-600'
+                      : 'border-slate-300 focus:border-navy-700'
+                  }`}
                 />
+                {phoneError && <p className="mt-1 text-xs text-rose-600">{phoneError}</p>}
               </div>
             </div>
 
