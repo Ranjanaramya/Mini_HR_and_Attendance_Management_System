@@ -77,6 +77,22 @@ describe('WorkPulse HR & Attendance API - Integration Tests', () => {
   });
 
   it('Admin can create an employee and receives a generated temporary password', async () => {
+    // Invalid phone numbers are rejected by standard phone validation
+    for (const invalidPhone of ['-------', '12345', '0000000000', '+94 77 123', '+0123456789', '(077 1234567']) {
+      const invalidRes = await request(app)
+        .post('/api/employees')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          fullName: 'Invalid Phone Test',
+          email: 'invalid.phone@workpulse.com',
+          phoneNumber: invalidPhone,
+          department: 'Engineering',
+          designation: 'Software Engineer'
+        });
+      expect(invalidRes.status).toBe(400);
+      expect(invalidRes.body.code).toBe('VALIDATION_ERROR');
+    }
+
     const res = await request(app)
       .post('/api/employees')
       .set('Authorization', `Bearer ${adminToken}`)
